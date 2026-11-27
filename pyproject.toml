@@ -1,0 +1,4 @@
+# Settings for tools. This file marks the project folder: pytest reads it.
+[tool.pytest.ini_options]
+pythonpath = ["."]          # so the tests can "import pso" from the project folder
+testpaths = ["tests"]       # a plain "pytest" runs the tests in tests/
