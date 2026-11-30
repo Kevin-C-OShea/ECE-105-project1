@@ -17,3 +17,25 @@ def test_booth_by_hand():
 def test_sphere_by_hand():
     f = Sphere(dim=3)
     assert f([1, 2, 3]) == pytest.approx([14])     # one point: 1 + 4 + 9
+
+"""" test known minimum: for each of Sphere(3), Booth(), and Rastrigin(4), the value at
+f.x min is f.f min (up to rounding)."""
+def test_known_min():
+    for f in (Sphere(dim=3), Booth(), Rastrigin(dim=4)):
+        assert np.isclose(f(f.x_min), f.f_min)
+
+"""test one value per row: for each of the same three functions, 7 random points in its
+box (an array of shape (7, f.dim)) give an array of 7 values, shape (7,)."""
+
+def test_one_per_row():
+    for f in (Sphere(dim=3), Booth(), Rastrigin(dim=4)):
+        points = np.random.uniform(f.lower, f.upper, size=(7, f.dim))
+        values = f(points)
+
+        assert values.shape ==(7,)
+
+def test_invailid_input():
+    f = Sphere(dim=3)
+
+    with pytest.raises(ValueError):
+        f([1,2,3,4])
