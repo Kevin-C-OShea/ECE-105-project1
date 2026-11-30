@@ -38,7 +38,7 @@ class Swarm:
         n, d = n_particles, f.dim
         self.X = self.rng.uniform(f.lower, f.upper, size=(n, d))
         self.V = self.rng.uniform(-self.v_max, self.v_max, size=(n, d))
-        self.P = self.X.copy()          # the best so far: where each particle starts
+        self.P = self.X.copy()         # the best so far: where each particle starts
         self.p_val = f(self.X)
         self.g = np.argmin(self.p_val)
         self.t = 0
