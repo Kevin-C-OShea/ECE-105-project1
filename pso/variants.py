@@ -17,10 +17,12 @@ class LinearInertiaSwarm(Swarm):
 
     def __init__(self, f, n_particles=30, w_start=0.9, w_end=0.4, t_max=200,
                  c1=1.49445, c2=1.49445, seed=None):
-        # COMPLETE: call Swarm's __init__ (with w=w_start), then keep
-        # w_start, w_end, and t_max as attributes. Delete the line below.
-        raise NotImplementedError("Part 3b: LinearInertiaSwarm.__init__")
+        super().__init__(f, n_particles=n_particles, w=w_start,
+                         c1=c1, c2=c2, seed=seed)
+        self.w_start = w_start
+        self.w_end = w_end
+        self.t_max = t_max
+
 
     def inertia(self):
-        # COMPLETE: w for the swarm's current step, self.t. Delete the line below.
-        raise NotImplementedError("Part 3b: LinearInertiaSwarm.inertia")
+         return self.w_start - (self.w_start - self.w_end) * min(self.t, self.t_max) / self.t_max

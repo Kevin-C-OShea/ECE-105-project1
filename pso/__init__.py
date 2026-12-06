@@ -13,6 +13,7 @@ The modules:
 """
 from pso.functions import Objective, Sphere, Booth, Rastrigin, Ackley, Rosenbrock
 from pso.swarm import Swarm
+from pso.variants import LinearInertiaSwarm
 
 # Part 3: also import Ackley and Rosenbrock (from pso.functions) and
 #         LinearInertiaSwarm (from pso.variants), so that "from pso import ..." finds them
