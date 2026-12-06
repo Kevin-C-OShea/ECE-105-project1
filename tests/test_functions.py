@@ -36,6 +36,5 @@ def test_one_per_row():
 
 def test_invailid_input():
     f = Sphere(dim=3)
-
     with pytest.raises(ValueError):
         f([1,2,3,4])

@@ -13,7 +13,7 @@ Actions taken: Added the two classes to the top of file error surronding this is
 
 
 
-## Entry 
+## Entry 2
 - My prompt: My test i failing and it appears to be on the same speed test. i have attached the most recent output with the assert called out. i have two swarms seeded at the same value and im checking them for conscistency. 
 
 rootdir: /Users/kevinoshea/Desktop/ECE-105-project1/ECE-105-project1
@@ -65,3 +65,23 @@ What I accepted, changed, or rejected, and why; how I checked it:
 What I Changed 
 
 It didnt point me directly to the answer but forced me to review my own code were i found a mistake. In my second check i look to see if two diffrent seeds produce the same values, except i forgot the not. i added this back in and conformed it by running the tests. 
+
+## Entry 3
+
+-My Prompt Im designing a test for my PSO project. I want to detect if my function is working as intented, its supposed to take a copy of an array and update it based on a certain set of values only if it fits the parameters. I plan on checking the array copy against the orriginal and then set all the elements in the array to 999 and then check the orginal again to see if the change was applied to the copy or to the original. Is this a valid approach.
+
+Answer: Yes, that's a good testing approach. You're trying to verify two separate behaviors:
+1. The function returns an independent copy rather than a reference to the original array.
+2. Modifying the returned array does not affect the original.
+Your idea of setting every element to 999 is a good way to test the second behavior.
+
+One important distinction
+The first assertion checks that your function didn't modify the original while performing its operation.
+The second assertion checks that the returned array doesn't share the same underlying data as the original.
+You can also check that the returned array initially contains the expected updated values:
+assert np.array_equal(result, expected_values)
+Do this before setting result[:] = 999.
+That way, your test verifies both that the function updates the copy correctly and that the copy is independent of the original.
+
+What I changed: 
+Used this to build my code on.
