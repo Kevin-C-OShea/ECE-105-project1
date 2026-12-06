@@ -11,7 +11,7 @@ The modules:
     experiment.py  many runs, and their summary (Part 4)
     plots.py       pictures with matplotlib
 """
-from pso.functions import Objective, Sphere, Booth, Rastrigin
+from pso.functions import Objective, Sphere, Booth, Rastrigin, Ackley, Rosenbrock
 from pso.swarm import Swarm
 
 # Part 3: also import Ackley and Rosenbrock (from pso.functions) and
