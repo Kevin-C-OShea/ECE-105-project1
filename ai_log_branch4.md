@@ -194,3 +194,16 @@ def test_linear_inertia_swarm():
     assert repr(s).startswith("LinearInertiaSwarm("), f"repr was: {repr(s)}"
 
 - What I accepted, changed, or rejected, and why; how I checked it:
+
+I accepted this block of tests. I checked to make sure its checking the instance of the linear swarm, its checking the repr which starts with LinearInertiaSwarm( and checks the intial values. I also check to make sure it is calling sphere from functions and not creating its own class sphere. finaly i checked to make sure its noot calling the test at the bottom. 
+
+=============================================== test session starts ===============================================
+platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- /opt/anaconda3/envs/ece105/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/kevinoshea/Desktop/ECE-105-project1/ECE-105-project1-1
+configfile: pyproject.toml
+collected 1 item                                                                                                  
+
+tests/test_variants.py::test_linear_inertia_swarm PASSED                                                    [100%]
+
+================================================ 1 passed in 0.13s ================================================
