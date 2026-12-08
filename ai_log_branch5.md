@@ -241,3 +241,220 @@ It appears as one of the postional arguments was left out of the plot convergenc
 You're right. I guessed the signature of plot_convergence and never saw its definition, so I can't say which argument is missing. If it takes four required positional arguments, my three-argument call would raise a TypeError saying it is missing one required positional argument.
 
 I added in the f_argument and the program ran as intended. 
+
+## Entry 6 
+
+-My prompt 
+
+I need to write a test block to print all the seeds along with their final gaps for Swarm and Linearinertiaswarm. I need this to compare which runs are pulling the mean and median sort the values in largest to smallest in this case that corelates to least to best performance. print each seed alongside its corresponding final gap. make it an easy to compare output with results in seprate columns.
+
+-Its answer:
+
+import numpy as np
+from pso import Swarm, LinearInertiaSwarm, Ackley, run_trials
+
+SEEDS = range(20)
+N_ITER = 200
+DIM = 10
+F_MIN = 0.0
+
+
+def final_gaps(swarm_class, f):
+    """Return a list of (seed, final gap) pairs, sorted largest gap first."""
+    histories = run_trials(swarm_class, f, SEEDS, N_ITER)
+    gaps = histories[:, -1] - F_MIN
+    pairs = list(zip(SEEDS, gaps))
+    return sorted(pairs, key=lambda p: p[1], reverse=True)
+
+
+f = Ackley(DIM)
+swarm_rows = final_gaps(Swarm, f)
+linear_rows = final_gaps(LinearInertiaSwarm, f)
+
+print(f"Final gaps on {type(f).__name__}, sorted worst to best\n")
+print(f"{'rank':<6}{'Swarm':^24}{'LinearInertiaSwarm':^28}")
+print(f"{'':<6}{'seed':>6}{'gap':>16}{'seed':>8}{'gap':>16}")
+print("-" * 54)
+
+for rank, ((s_seed, s_gap), (l_seed, l_gap)) in enumerate(
+        zip(swarm_rows, linear_rows), start=1):
+    print(f"{rank:<6}{s_seed:>6}{s_gap:>16.4e}{l_seed:>8}{l_gap:>16.4e}")
+
+print("-" * 54)
+for name, rows in [("Swarm", swarm_rows), ("LinearInertiaSwarm", linear_rows)]:
+    g = np.array([gap for _, gap in rows])
+    print(f"{name:<20} mean={g.mean():.4e}  median={np.median(g):.4e}")
+
+- What I accepted, changed, or rejected, and why; how I checked it:
+I rejected this as it only tests ackley, i want to see all functions 
+
+## Entry 7
+
+-My prompt 
+This block looks good over all except it is only testing the ackley function. Modify it so it tests all functions, i want to be able to compare data from all functions. 
+
+-Its answer 
+import numpy as np
+from pso import (Swarm, LinearInertiaSwarm, Sphere, Rosenbrock, Rastrigin,
+                 Ackley, run_trials)
+
+SEEDS = range(20)
+N_ITER = 200
+DIM = 10
+F_MIN = 0.0
+
+functions = [Sphere(DIM), Rosenbrock(DIM), Rastrigin(DIM), Ackley(DIM)]
+
+
+def final_gaps(swarm_class, f):
+    """Return a list of (seed, final gap) pairs, sorted largest gap first."""
+    histories = run_trials(swarm_class, f, SEEDS, N_ITER)
+    gaps = histories[:, -1] - F_MIN
+    pairs = list(zip(SEEDS, gaps))
+    return sorted(pairs, key=lambda p: p[1], reverse=True)
+
+
+for f in functions:
+    swarm_rows = final_gaps(Swarm, f)
+    linear_rows = final_gaps(LinearInertiaSwarm, f)
+
+    print(f"\n{'=' * 54}")
+    print(f"{type(f).__name__}: final gaps, sorted worst to best")
+    print('=' * 54)
+    print(f"{'rank':<6}{'Swarm':^24}{'LinearInertiaSwarm':^28}")
+    print(f"{'':<6}{'seed':>6}{'gap':>16}{'seed':>8}{'gap':>16}")
+    print("-" * 54)
+
+    for rank, ((s_seed, s_gap), (l_seed, l_gap)) in enumerate(
+            zip(swarm_rows, linear_rows), start=1):
+        print(f"{rank:<6}{s_seed:>6}{s_gap:>16.4e}{l_seed:>8}{l_gap:>16.4e}")
+
+    print("-" * 54)
+    for name, rows in [("Swarm", swarm_rows),
+                       ("LinearInertiaSwarm", linear_rows)]:
+        g = np.array([gap for _, gap in rows])
+        print(f"{name:<20} mean={g.mean():.4e}  median={np.median(g):.4e}")
+
+- What I accepted, changed, or rejected, and why; how I checked it:
+Before accepting this I checked to make sure it tested all the fucntions. In addtions i made sure it ran both swarm types, how it extracted the final gaps, and how it sorts the data. I accepted the block after reviewing how the data was presented 
+
+results 
+======================================================
+Sphere: final gaps, sorted worst to best
+======================================================
+rank           Swarm               LinearInertiaSwarm     
+        seed             gap    seed             gap
+------------------------------------------------------
+1          1      4.3207e-09      13      1.9831e-13
+2          5      1.0762e-09       8      1.0881e-13
+3          8      9.4926e-10      18      1.0505e-13
+4          6      8.3667e-10      16      9.0926e-14
+5         14      8.3574e-10      17      6.0758e-14
+6         11      7.9761e-10      10      6.0485e-14
+7         12      6.3056e-10       0      2.7977e-14
+8          4      5.1508e-10       3      1.9449e-14
+9          7      4.6575e-10      14      7.5223e-15
+10         0      3.2004e-10      15      6.0611e-15
+11        16      2.4437e-10       2      4.7104e-15
+12         2      1.9921e-10       4      4.2599e-15
+13        17      1.5444e-10      19      4.0916e-15
+14         9      1.5400e-10       1      2.8665e-15
+15        18      1.5205e-10       5      1.9925e-15
+16        13      1.3226e-10       6      1.3185e-15
+17        10      1.3035e-10       9      1.0015e-15
+18        19      1.1712e-10      12      8.7750e-16
+19         3      6.7424e-11      11      6.7490e-16
+20        15      4.5371e-11       7      6.0280e-16
+------------------------------------------------------
+Swarm                mean=6.0721e-10  median=2.8220e-10
+LinearInertiaSwarm   mean=3.5387e-14  median=5.3858e-15
+
+======================================================
+Rosenbrock: final gaps, sorted worst to best
+======================================================
+rank           Swarm               LinearInertiaSwarm     
+        seed             gap    seed             gap
+------------------------------------------------------
+1          8      3.0451e+02       6      6.0647e+01
+2         12      7.2230e+01      16      9.5923e+00
+3          6      9.3303e+00      11      7.8871e+00
+4         16      9.0592e+00       0      7.6196e+00
+5         11      7.4992e+00       7      6.6157e+00
+6          7      7.1079e+00      14      6.3482e+00
+7          5      7.1044e+00       9      6.1767e+00
+8         13      6.2999e+00       4      6.0979e+00
+9         19      6.2035e+00       5      6.0086e+00
+10        18      5.6655e+00      18      5.9850e+00
+11        17      5.6406e+00      10      5.8847e+00
+12         4      5.6296e+00      17      5.7594e+00
+13         3      5.4143e+00       3      5.6382e+00
+14        15      5.3543e+00       1      5.4249e+00
+15         1      4.6997e+00       8      5.1622e+00
+16        10      4.6967e+00       2      5.1201e+00
+17         0      3.3883e+00      19      4.9444e+00
+18         2      2.7174e+00      15      4.8202e+00
+19         9      2.7148e+00      13      8.3976e-01
+20        14      9.0349e-02      12      9.2665e-03
+------------------------------------------------------
+Swarm                mean=2.3768e+01  median=5.6531e+00
+LinearInertiaSwarm   mean=8.3290e+00  median=5.9349e+00
+
+======================================================
+Rastrigin: final gaps, sorted worst to best
+======================================================
+rank           Swarm               LinearInertiaSwarm     
+        seed             gap    seed             gap
+------------------------------------------------------
+1          6      1.3933e+01      17      1.6915e+01
+2          3      1.2940e+01       9      1.1940e+01
+3          0      1.2105e+01      14      1.1939e+01
+4          1      9.9858e+00      11      1.1939e+01
+5         19      9.9496e+00      10      1.0945e+01
+6         16      8.2665e+00       5      1.0067e+01
+7          7      7.9598e+00       1      8.9547e+00
+8         14      7.9597e+00       4      8.9546e+00
+9          8      6.9694e+00       2      7.9597e+00
+10        10      6.9657e+00      16      6.9654e+00
+11        17      6.9648e+00      12      6.9649e+00
+12         5      6.9648e+00      13      6.9647e+00
+13        15      5.9924e+00      15      6.9647e+00
+14         2      5.9704e+00      19      5.9698e+00
+15        12      4.9858e+00       6      5.9698e+00
+16        13      4.9748e+00       7      5.9698e+00
+17         4      3.9798e+00       3      5.9698e+00
+18         9      2.9971e+00       0      4.9749e+00
+19        18      2.9915e+00      18      3.9798e+00
+20        11      1.9929e+00       8      1.9899e+00
+------------------------------------------------------
+Swarm                mean=7.2425e+00  median=6.9652e+00
+LinearInertiaSwarm   mean=8.1149e+00  median=6.9651e+00
+
+======================================================
+Ackley: final gaps, sorted worst to best
+======================================================
+rank           Swarm               LinearInertiaSwarm     
+        seed             gap    seed             gap
+------------------------------------------------------
+1          1      6.5062e-04       8      1.6462e+00
+2          2      5.9367e-04       2      3.2793e-05
+3         18      3.1526e-04      15      1.8790e-05
+4          6      3.0521e-04      13      1.2712e-05
+5          0      2.9689e-04      10      7.3896e-06
+6         13      2.8581e-04       7      6.2743e-06
+7         17      2.6655e-04       5      3.5208e-06
+8         19      2.4244e-04       1      2.6498e-06
+9          3      1.7616e-04       4      1.9375e-06
+10        12      1.7248e-04      11      1.8947e-06
+11        14      1.6666e-04      18      1.5229e-06
+12         8      1.5256e-04      16      1.4536e-06
+13         9      1.4183e-04       0      1.2876e-06
+14        11      1.3533e-04       3      1.0739e-06
+15         5      1.1747e-04      14      7.6733e-07
+16         7      1.1179e-04      12      6.6053e-07
+17        10      1.0529e-04      17      5.1095e-07
+18         4      9.7503e-05      19      4.6303e-07
+19        16      9.1516e-05       6      3.1589e-07
+20        15      7.5236e-05       9      1.4930e-07
+------------------------------------------------------
+Swarm                mean=2.2501e-04  median=1.6957e-04
+LinearInertiaSwarm   mean=8.2316e-02  median=1.7088e-06

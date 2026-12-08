@@ -43,6 +43,37 @@ The mean, median, and success rates do not tell the same story. Looking at the A
  
 Ackley Swarm 0.000225 0.0001696 0.0001527 0.15 
 Ackley LinearInertiaSwarm 0.08232 1.709e-06 0.3588 0.95 
+
+Pulling data from my Gaps.py comparison gives a more accurate representation. In the linearinertiaswarm seed 8 has an exponent of 0 were the rest have an exponent of -4 or less meaning the seed 8 gap is pulling the data.
+
+Ackley: final gaps, sorted worst to best
+======================================================
+rank           Swarm               LinearInertiaSwarm     
+        seed             gap    seed             gap
+------------------------------------------------------
+1          1      6.5062e-04       8      1.6462e+00
+2          2      5.9367e-04       2      3.2793e-05
+3         18      3.1526e-04      15      1.8790e-05
+4          6      3.0521e-04      13      1.2712e-05
+5          0      2.9689e-04      10      7.3896e-06
+6         13      2.8581e-04       7      6.2743e-06
+7         17      2.6655e-04       5      3.5208e-06
+8         19      2.4244e-04       1      2.6498e-06
+9          3      1.7616e-04       4      1.9375e-06
+10        12      1.7248e-04      11      1.8947e-06
+11        14      1.6666e-04      18      1.5229e-06
+12         8      1.5256e-04      16      1.4536e-06
+13         9      1.4183e-04       0      1.2876e-06
+14        11      1.3533e-04       3      1.0739e-06
+15         5      1.1747e-04      14      7.6733e-07
+16         7      1.1179e-04      12      6.6053e-07
+17        10      1.0529e-04      17      5.1095e-07
+18         4      9.7503e-05      19      4.6303e-07
+19        16      9.1516e-05       6      3.1589e-07
+20        15      7.5236e-05       9      1.4930e-07
+------------------------------------------------------
+Swarm                mean=2.2501e-04  median=1.6957e-04
+LinearInertiaSwarm   mean=8.2316e-02  median=1.7088e-06
  
 The convergence plots show the standard swarms make most of their progress during the early stages of optimization. In comparison, the Linearinertiaswarm showed faster convergence during the late stages of the sphere and Ackley functions. The fast late-stage convergence is attributed to the change of inertial weights from 0.9 to 0.4, resulting in a refined optimization. The high inertial weight of (0.9) allows for the swarm to explore a greater area while the lower weight of (0.4) restricts the swarm. In comparison, the standard swarm has a constant interial wieght of 0.729 across all trials. 
  
